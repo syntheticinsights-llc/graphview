@@ -794,7 +794,7 @@ class RenderCustomLayoutBox extends RenderBox
   }
 
   void markNeedsRecalculation() {
-    _needsFullRecalculation = false;
+    _needsFullRecalculation = true;
     _isInitialized = false;
     markNeedsLayout();
   }
@@ -926,8 +926,10 @@ class RenderCustomLayoutBox extends RenderBox
 
     final looseConstraints = BoxConstraints.loose(constraints.biggest);
 
+    // Always lay out nodes to keep _activeChildrenForLayoutPass populated.
+    _layoutNodesLazily(looseConstraints);
+
     if (_needsFullRecalculation || !_isInitialized) {
-      _layoutNodesLazily(looseConstraints);
       _cachedSize = _delegate.runAlgorithm();
       _isInitialized = true;
       _needsFullRecalculation = false;
